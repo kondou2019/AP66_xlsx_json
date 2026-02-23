@@ -444,7 +444,7 @@ dependencies = [
 
 [[package]]
 name = "xlsx_json"
-version = "0.0.255"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "calamine",
