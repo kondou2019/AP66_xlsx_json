@@ -1,0 +1,35 @@
+[tool.poetry]
+name = "xlsx_json_python"
+version = "0.1.0"
+description = ""
+authors = ["kondou <kondou@localdomain>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+
+click = "^8.3.1"
+openpyxl = "^3.1.5"
+dacite = "^1.9.2"
+
+[tool.poetry.group.dev.dependencies]
+black = "^25.12.0"
+isort = "^7.0.0"
+mypy = "^1.19.1"
+pylint = "^4.0.4"
+pytest = "^9.0.2"
+pytest-cov = "^7.0.0"
+pytest-mock = "^3.15.1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+xlsx_json_python = "xlsx_json_python.main:cli" # clickの入口
+
+[tool.black]
+line-length = 256
+
+[tool.isort]
+profile = "black"

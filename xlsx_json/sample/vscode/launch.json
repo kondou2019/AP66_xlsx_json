@@ -1,0 +1,49 @@
+{
+    // IntelliSense を使用して利用可能な属性を学べます。
+    // 既存の属性の説明をホバーして表示します。
+    // 詳細情報は次を確認してください: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "Debug executable 'import'",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--bin=xlsx_json",
+                    "--package=xlsx_json"
+                ],
+                "filter": {
+                    "name": "xlsx_json",
+                    "kind": "bin"
+                }
+            },
+            "args": [
+                "import",
+                "--json", "tmp/test_data/all1.json",
+                "--xlsx", "tmp/output/output_all1.xlsx",
+            ],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "Debug unit tests in library 'xlsx_json'",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--no-run",
+                    "--lib",
+                    "--package=xlsx_json"
+                ],
+                "filter": {
+                    "name": "xlsx_json",
+                    "kind": "lib"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}"
+        },
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: export",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/xlsx_json_python//main.py",
+            "args": [
+                "export",
+                "--xlsx", "tmp/test_data/all1.xlsx",
+                "--worksheet", "Sheet1",
+                "--cell-range", "A1:G5",
+                "--export-item", "value",
+                "--json", "tmp/output/all1.json",
+            ],
+            "console": "integratedTerminal"
+        },
+    ]
+}

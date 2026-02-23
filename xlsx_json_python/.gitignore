@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+.coverage
+*.py[cod]
+
+# VSCode
+.vscode/
+
+#
+dist/
+tmp/
