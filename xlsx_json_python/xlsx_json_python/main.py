@@ -8,7 +8,7 @@ from xlsx_json_python.cmd_export import cmd_export
 from xlsx_json_python.cmd_import import cmd_import
 from xlsx_json_python.cmd_test_json import cmd_test_json
 
-__VERSION__ = "0.1.0"
+__VERSION__ = "0.1.255"
 
 
 @click.group(help=".xlxsファイルと.jsonファイルの相互変換ツール")
