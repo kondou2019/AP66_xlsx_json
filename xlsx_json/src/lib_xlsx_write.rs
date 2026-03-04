@@ -3,11 +3,14 @@ use rust_xlsxwriter::{
     Workbook,
     RowNum,
     ColNum,
-    Format,
     Color,
+    Format,
+    FontScheme,
     FormatAlign,
     FormatBorder,
-    FormatPattern
+    FormatPattern,
+    FormatScript,
+    FormatUnderline,
 };
 use anyhow::{Result, bail};
 
@@ -17,6 +20,7 @@ pub use crate::{
     XlsxJsonBorder,
     XlsxJsonCell,
     XlsxJsonFill,
+    XlsxJsonFont,
     XlsxJsonWorksheet,
 };
 
@@ -354,6 +358,77 @@ pub fn set_xj_fill(fmt:Format, xjf:&XlsxJsonFill) -> Format {
     fmt
 }
 
+pub fn set_xj_font(fmt:Format, xjf:&XlsxJsonFont) -> Format {
+    let mut fmt = fmt;
+    fmt = fmt.set_font_name(&xjf.name);
+    if let Some(x) = &xjf.font_size {
+        fmt = fmt.set_font_size(*x);
+    }
+    if let Some(_x) = &xjf.bold {
+        fmt = fmt.set_bold();
+    }
+    if let Some(_x) = &xjf.italic {
+        fmt = fmt.set_italic();
+    }
+    if let Some(_x) = &xjf.strike {
+        fmt = fmt.set_font_strikethrough();
+    }
+    if let Some(_x) = &xjf.outline {
+        // 未サポート
+    }
+    if let Some(_x) = &xjf.shadow {
+        // 未サポート
+    }
+    if let Some(_x) = &xjf.condense {
+        // 未サポート
+    }
+    if let Some(_x) = &xjf.extend {
+        // 未サポート
+    }
+    if let Some(x) = &xjf.underline {
+        match x.as_str() {
+        "single" => {
+            fmt = fmt.set_underline(FormatUnderline::Single);
+        },
+        "singleAccounting" => {
+            fmt = fmt.set_underline(FormatUnderline::SingleAccounting);
+        },
+        "double" => {
+            fmt = fmt.set_underline(FormatUnderline::Double);
+        },
+        "doubleAccounting" => {
+            fmt = fmt.set_underline(FormatUnderline::DoubleAccounting);
+        },
+        _ => {},
+        }
+    }
+    if let Some(x) = &xjf.vert_align {
+        match x.as_str() {
+        "baseline" => {
+        },
+        "superscript" => {
+            fmt = fmt.set_font_script(FormatScript::Superscript);
+        },
+        "subscript" => {
+            fmt = fmt.set_font_script(FormatScript::Subscript);
+        },
+        _ => {},
+        }
+    }
+    if let Some(x) = &xjf.scheme {
+        match x.as_str() {
+        "major" => {
+            fmt = fmt.set_font_scheme(FontScheme::Headings);
+        },
+        "minor" => {
+            fmt = fmt.set_font_scheme(FontScheme::Body);
+        },
+        _ => {},
+        }
+    }
+    fmt
+}
+
 /***
  * @brief XlsxJsonCellからFormatを作成する
  */
@@ -370,6 +445,10 @@ pub fn make_format(xjc: &XlsxJsonCell) -> (Option<String>, Format) {
     // fill
     if let Some(xjf) = &xjc.fill { // XlsxJsonFill
         fmt = set_xj_fill(fmt, xjf);
+    }
+    // font
+    if let Some(xjf) = &xjc.font { // XlsxJsonFont
+        fmt = set_xj_font(fmt, xjf);
     }
     // value
     if let Some(x) = &xjc.value {

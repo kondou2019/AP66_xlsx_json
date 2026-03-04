@@ -9,6 +9,7 @@ import openpyxl
 from openpyxl import Workbook
 from openpyxl.cell.cell import Cell
 from openpyxl.styles.colors import Color
+from openpyxl.styles.fonts import Font
 from openpyxl.worksheet.cell_range import CellRange
 from openpyxl.worksheet.worksheet import Worksheet
 
@@ -20,6 +21,7 @@ from xlsx_json_python.data_model import (
     XlsxJsonCell,
     XlsxJsonColor,
     XlsxJsonFill,
+    XlsxJsonFont,
     XlsxJsonMergeCell,
     XlsxJsonSide,
     XlsxJsonWorksheet,
@@ -75,6 +77,26 @@ def make_XlsxJsonColor(color: Color) -> Optional[XlsxJsonColor]:
     return xjcolor
 
 
+def make_XlsxJsonFont(font: Font) -> Optional[XlsxJsonFont]:
+    xjfont = XlsxJsonFont()
+    assert font.name is not None  # Noneもあるらしい。
+    xjfont.name = font.name
+    xjfont.font_size = font.sz
+    #
+    xjfont.bold = True if font.bold is True else None
+    xjfont.italic = True if font.italic is True else None
+    xjfont.strike = True if font.strike is True else None
+    xjfont.outline = True if font.outline is True else None
+    xjfont.shadow = True if font.shadow is True else None
+    xjfont.condense = True if font.condense is True else None
+    xjfont.extend = True if font.extend is True else None
+    #
+    xjfont.underline = font.u
+    xjfont.vert_align = font.vertAlign
+    xjfont.scheme = font.scheme
+    return xjfont
+
+
 @dataclass
 class CellSelectItem:
     alignment: bool = False
@@ -114,6 +136,9 @@ def make_XlsxJsonCell(c: Cell, *, csi: Optional[CellSelectItem] = None) -> XlsxJ
                     xjc.fill.bg_color = make_XlsxJsonColor(c.fill.bgColor)
                 if c.fill.fgColor is not None:
                     xjc.fill.fg_color = make_XlsxJsonColor(c.fill.fgColor)
+    if csi is None or csi.font == True:
+        if c.font is not None:
+            xjc.font = make_XlsxJsonFont(c.font)
     if csi is None or csi.value == True:
         if c.value is not None:
             xjc.value_type = c.data_type

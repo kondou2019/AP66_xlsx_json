@@ -40,10 +40,27 @@ class XlsxJsonFill:
 
 
 @dataclass
+class XlsxJsonFont:
+    name: str = ""
+    font_size: Optional[float] = None
+    bold: Optional[bool] = None
+    italic: Optional[bool] = None
+    strike: Optional[bool] = None  # 取り消し線
+    outline: Optional[bool] = None  # 輪郭のみ表示
+    shadow: Optional[bool] = None  # 影付き文字
+    condense: Optional[bool] = None  # 文字間を狭める
+    extend: Optional[bool] = None  # 文字間を広げる
+    underline: Optional[str] = None  # "oubleAccounting", "double", "single", "singleAccounting"
+    vert_align: Optional[str] = None  # 縦位置：上付き・下付き。"baseline", "superscript"(上付き), "subscript"(下付き)
+    scheme: Optional[str] = None  # フォントスキーム。 "major"(見出し用フォント),"minor"(本文用フォント)
+
+
+@dataclass
 class XlsxJsonCell:
     alignment: Optional[XlsxJsonAlignment] = field(default=None)
     border: Optional[XlsxJsonBorder] = field(default=None)
     fill: Optional[XlsxJsonFill] = field(default=None)
+    font: Optional[XlsxJsonFont] = field(default=None)
     value: Optional[str] = field(default=None)
     value_type: Optional[str] = field(default=None)
 

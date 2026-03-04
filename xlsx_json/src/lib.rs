@@ -56,10 +56,27 @@ pub struct XlsxJsonFill {
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]
+pub struct XlsxJsonFont {
+    pub name: String,
+    pub font_size: Option<f32>,
+    pub bold: Option<bool>,
+    pub italic: Option<bool>,
+    pub strike: Option<bool>, // 取り消し線
+    pub outline: Option<bool>, // 輪郭のみ表示
+    pub shadow: Option<bool>, // 影付き文字
+    pub condense: Option<bool>, // 文字間を狭める
+    pub extend: Option<bool>, // 文字間を広げる
+    pub underline: Option<String>, // "doubleAccounting", "double", "single", "singleAccounting"
+    pub vert_align: Option<String>, // 縦位置：上付き・下付き。"baseline", "superscript"(上付き), "subscript"(下付き)
+    pub scheme: Option<String>, // フォントスキーム。 "major"(見出し用フォント),"minor"(本文用フォント)
+}
+
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct XlsxJsonCell {
     pub alignment: Option<XlsxJsonAlignment>,
     pub border: Option<XlsxJsonBorder>,
     pub fill: Option<XlsxJsonFill>,
+    pub font: Option<XlsxJsonFont>,
     pub value: Option<String>,
     pub value_type: Option<String>,
 }
@@ -86,7 +103,7 @@ pub struct XlsxJson {
 
 impl XlsxJsonCell {
     pub fn new() -> Self {
-        XlsxJsonCell{alignment: None, border:None, fill: None, value: None, value_type: None}
+        XlsxJsonCell{alignment: None, border:None, fill: None, font: None, value: None, value_type: None}
     } 
 }
 

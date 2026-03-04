@@ -24,8 +24,10 @@ poetry run xlsx_json_python export --help
 poetry run xlsx_json_python export --xlsx tmp/test_data/value1.xlsx --worksheet Sheet1 --cell-range A1:B2 --export-item value --json sample.json
 # all1.xlsx
 poetry run xlsx_json_python export --xlsx tmp/test_data/all1.xlsx
+poetry run xlsx_json_python export --xlsx tmp/test_data/all1.xlsx --json tmp/output/all1.json
 poetry run xlsx_json_python export --xlsx tmp/test_data/all1.xlsx --worksheet Sheet1 --cell-range A1:G5 --export-item value
 poetry run xlsx_json_python export --xlsx tmp/test_data/all1.xlsx --worksheet color --cell-range A1:K12 --export-item value
+cp /mnt/d/tmp3/test_data/all1.xlsx tmp/test_data
 ## --worksheet
 poetry run xlsx_json_python export --xlsx tmp/test_data/all1.xlsx --worksheet '!Sheet1' --cell-range A1:A1 --export-item value
 ```
