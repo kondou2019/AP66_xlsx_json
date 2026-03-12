@@ -11,7 +11,7 @@ fn test_0000_n0101() {
     cell_map.insert("1:1".to_string(), c);
     xjws.cell_map = Some(cell_map);
     //
-    let mut xj = XlsxJson{worksheet_vec: Vec::new()};
+    let mut xj = XlsxJson{workbook: None, worksheet_vec: Vec::new()};
     xj.worksheet_vec.push(xjws);
     //
     let content = serde_json::to_string_pretty(&xj).unwrap();

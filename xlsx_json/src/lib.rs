@@ -97,7 +97,16 @@ pub struct XlsxJsonWorksheet {
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]
+pub struct XlsxJsonWorkbook {
+    pub default_font: Option<String>, // "Yu Gothic"
+    pub default_font_size:Option<f32>, // 11.0
+    pub default_row_height: Option<f32>,
+    pub default_col_width: Option<f32>,
+}
+
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct XlsxJson {
+    pub workbook: Option<XlsxJsonWorkbook>,
     pub worksheet_vec: Vec<XlsxJsonWorksheet>,
 }
 

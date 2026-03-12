@@ -464,6 +464,27 @@ pub fn make_format(xjc: &XlsxJsonCell) -> (Option<String>, Format) {
  */
 pub fn xlsx_write(xlsx_path: &Path, xj: &XlsxJson) -> anyhow::Result<()> {
     let mut wb = Workbook::new();
+    // "work_book"
+    if let Some(xjb) = &xj.workbook { // XlsxJsonWorkbook
+        let mut fmt = Format::new();
+        if let Some(x) = &xjb.default_font {
+            fmt = fmt.set_font_name(x);
+        }
+        if let Some(x) = &xjb.default_font_size {
+            fmt = fmt.set_font_size(*x);
+        }
+        let row_height:f32 = if let Some(x) = &xjb.default_row_height {
+            *x
+        } else {
+            18.75
+        };
+        let col_width:f32 = if let Some(x) = &xjb.default_col_width {
+            *x
+        } else {
+            8.38
+        };
+        wb.set_default_format(&fmt, row_height as u32, col_width as u32)?; // 18.75,8.38;
+    }
     //
     for xjws in xj.worksheet_vec.iter() {
         let ws = wb.add_worksheet().set_name(&xjws.sheet_name)?;

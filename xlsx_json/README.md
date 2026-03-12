@@ -17,6 +17,9 @@ all1.json
 
 ```shell
 cargo run -- import --json tmp/test_data/all1.json --xlsx tmp/output/output_all1.xlsx
+# デフォルトフォントを追加
+cat tmp/test_data/all1.json | jq '.workbook += {"default_font": "Yu Gothic", "default_font_size": 11.0, "default_col_width": 8.38, "default_row_height":18.75}' > _.json
+mv _.json tmp/test_data/all1.json
 #
 cp ../xlsx_json_python/tmp/output/all1.json tmp/test_data
 cp tmp/output/output_all1.xlsx /mnt/d/tmp3

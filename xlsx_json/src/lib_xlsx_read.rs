@@ -18,7 +18,7 @@ pub use crate::{
 pub fn xlsx_read(xlsx_path: &Path) -> anyhow::Result<XlsxJson> {
     let mut wb: calamine::Xlsx<_> = calamine::open_workbook(xlsx_path).with_context(|| format!("calamine::open_workbook(). path={}", xlsx_path.to_str().unwrap()))?;
 
-    let mut xj = XlsxJson{worksheet_vec: Vec::new()};
+    let mut xj = XlsxJson{workbook: None, worksheet_vec: Vec::new()};
     for sheet_name in wb.sheet_names() {
         let mut xjws = XlsxJsonWorksheet::new(sheet_name.to_string());
         if let Ok(range) = wb.worksheet_range(&sheet_name) {
