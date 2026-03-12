@@ -79,12 +79,14 @@ class XlsxJsonWorksheet:
     row_height_list: Optional[CompressPrimitiveList] = field(default=None)  # 0始まり
     merge_cell_list: Optional[XlsxJsonMergeCell] = field(default=None)
 
+
 @dataclass
 class XlsxJsonWorkbook:
     default_font: Optional[bool] = None
     default_font_size: Optional[float] = None
     default_row_height: Optional[float] = None
     default_col_width: Optional[float] = None
+
 
 @dataclass
 class XlsxJson:

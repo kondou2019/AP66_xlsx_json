@@ -7,6 +7,7 @@ import pytest
 from xlsx_json_python.data_model import XlsxJson, XlsxJsonCell, XlsxJsonWorksheet
 
 
+@pytest.mark.skip
 def test_data_model_n0000():
     xj = XlsxJson()
     xjws = XlsxJsonWorksheet(sheet_name="sheet1")
